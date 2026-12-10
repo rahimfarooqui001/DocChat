@@ -5,6 +5,7 @@ const schema = z.object({
   DATABASE_URL: z.string().url(),
   REDIS_URL: z.string().url(),
   CORS_ORIGIN: z.string().default("http://localhost:3000"),
+  COOKIE_SECURE: z.enum(["true", "false"]).default("false").transform((v) => v === "true"),
 });
 
 const parsed = schema.safeParse(process.env);
