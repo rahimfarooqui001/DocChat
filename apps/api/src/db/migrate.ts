@@ -3,7 +3,7 @@ import path from "node:path";
 import { pool } from "./pool.js";
 
 export async function migrate() {
-  const dir = path.join(process.cwd(), "migrations");
+  const dir = path.resolve(process.cwd(), "../../migrations");
 
   await pool.query(`
     CREATE TABLE IF NOT EXISTS schema_migrations (
