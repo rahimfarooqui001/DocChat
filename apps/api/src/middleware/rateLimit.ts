@@ -17,3 +17,12 @@ export const signupLimiter = rateLimit({
   legacyHeaders: false,
   message: { error: "Too many signups from this network. Try again later." },
 });
+
+export const uploadLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 30,
+  keyGenerator: (req) => req.user?.id ?? "anonymous",
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { error: "Too many uploads. Try again later." },
+});

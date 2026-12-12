@@ -6,6 +6,7 @@ import { pool } from "./db/pool.js";
 import { redis } from "./redis.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { documentsRouter } from "./modules/documents/documents.routes.js";
 
 export const app = express();
 
@@ -24,4 +25,5 @@ app.get("/health", async (_req, res) => {
 });
 
 app.use("/auth", authRouter);
+app.use("/documents", documentsRouter);
 app.use(errorHandler);

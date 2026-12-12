@@ -1,6 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { pool } from "./pool.js";
+import { logger } from "../lib/logger.js";
 
 export async function migrate() {
   const dir = path.resolve(process.cwd(), "../../migrations");
@@ -25,7 +26,7 @@ export async function migrate() {
       await client.query(sql);
       await client.query("INSERT INTO schema_migrations (name) VALUES ($1)", [file]);
       await client.query("COMMIT");
-      console.log(`Applied migration ${file}`);
+      logger.info({ file }, "applied migration");
     } catch (err) {
       await client.query("ROLLBACK");
       throw err;
@@ -33,4 +34,6 @@ export async function migrate() {
       client.release();
     }
   }
+
+
 }

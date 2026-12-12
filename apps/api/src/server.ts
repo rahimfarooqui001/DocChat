@@ -1,8 +1,9 @@
 import { app } from "./app.js";
 import { config } from "./config.js";
 import { migrate } from "./db/migrate.js";
-import { FAILURE_CODES } from "@docchat/shared";
-console.log(`shared contracts loaded: ${Object.keys(FAILURE_CODES).length} failure codes`);
+import { logger } from "./lib/logger.js";
+import { ensureStorageDirs } from "./storage/localDisk.js";
 
 await migrate();
-app.listen(config.PORT, () => console.log(`API listening on ${config.PORT}`));
+await ensureStorageDirs();
+app.listen(config.PORT, () => logger.info({ port: config.PORT }, "API listening"));
